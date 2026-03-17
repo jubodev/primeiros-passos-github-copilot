@@ -21,6 +21,42 @@ app.mount("/static", StaticFiles(directory=os.path.join(Path(__file__).parent,
 
 # In-memory activity database
 activities = {
+   "Futebol": {
+      "description": "Treinamento de futebol e partidas amistosas",
+      "schedule": "Terças e quintas, 16h30 - 17h30",
+      "max_participants": 22,
+      "participants": ["lucas@mergington.edu"]
+   },
+   "Voleibol": {
+      "description": "Treinamento de voleibol e competições",
+      "schedule": "Segundas e quartas, 15h30 - 16h30",
+      "max_participants": 12,
+      "participants": ["ana@mergington.edu"]
+   },
+   "Teatro": {
+      "description": "Aulas de interpretação e apresentações teatrais",
+      "schedule": "Quartas, 15h - 16h30",
+      "max_participants": 15,
+      "participants": ["isabella@mergington.edu"]
+   },
+   "Artes Visuais": {
+      "description": "Desenho, pintura e escultura",
+      "schedule": "Sextas, 14h - 15h30",
+      "max_participants": 18,
+      "participants": ["gabriel@mergington.edu"]
+   },
+   "Clube de Debate": {
+      "description": "Desenvolvimento de habilidades de oratória e argumentação",
+      "schedule": "Terças, 16h - 17h",
+      "max_participants": 20,
+      "participants": ["victoria@mergington.edu"]
+   },
+   "Clube de Ciências": {
+      "description": "Experimentos e projetos científicos",
+      "schedule": "Quintas, 14h30 - 15h30",
+      "max_participants": 16,
+      "participants": ["alexander@mergington.edu"]
+   },
    "Clube de Xadrez": {
       "description": "Aprenda estratégias e participe de torneios de xadrez",
       "schedule": "Sextas, 15h30 - 17h",
@@ -55,7 +91,7 @@ def get_activities():
 @app.post("/activities/{activity_name}/signup")
 def signup_for_activity(activity_name: str, email: str):
     """Sign up a student for an activity"""
-    # Validate activity exists
+    #    Validar se o estudante já está inscrito
     if activity_name not in activities:
         raise HTTPException(status_code=404, detail="Atividade não encontrada")
 
